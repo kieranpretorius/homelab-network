@@ -1,0 +1,15 @@
+[Unit]
+Description=UniFi Network controller
+
+[Container]
+Image=docker.io/jacobalberty/unifi:latest
+ContainerName=unifi
+Network=host
+Environment=TZ=Africa/Windhoek
+Volume=%h/unifi:/unifi:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
