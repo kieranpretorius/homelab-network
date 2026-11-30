@@ -111,3 +111,7 @@ All commands below run on **RHEL** (`rhel-lab`) unless marked otherwise.
 ## 9. Next
 
 - Phase 5b: IP forwarding, firewalld zones, NAT. No client can get a lease yet: the firewall rules and the switch trunk (Phase 6) are still missing.
+
+## 10. Clip of today's fix
+
+- YouTube Short 3: "Day 2 home lab: my UniFi switch wouldn't adopt (fix inside)": https://youtube.com/shorts/wW0zqlrqx5Q
