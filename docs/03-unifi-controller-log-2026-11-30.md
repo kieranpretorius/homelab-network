@@ -78,9 +78,10 @@ All commands below run on **RHEL** (`rhel-lab`) unless marked otherwise.
 
 **Lesson 6: use the settings search in new software.** The menus in UniFi Network 10.x differ from older guides. Searching `inform` found the setting in seconds.
 
-## 5. Video
+## 5. Videos
 
-- YouTube Short: https://youtube.com/shorts/e_F6giZMbTo
+- YouTube Short 1: https://youtube.com/shorts/e_F6giZMbTo
+- YouTube Short 2: https://youtube.com/shorts/Iud_zQwCxa4
 
 ## 6. Next steps
 
