@@ -6,7 +6,7 @@ Goal for today (Phase 5b): prove the setup survives a reboot, turn on IP forward
 
 | Done | Found and fixed | Still open |
 |---|---|---|
-| Reboot-safe VLANs, IP forwarding, 1 firewalld zone per VLAN, NAT, switch on static IP | dnsmasq failed at boot (start order) -> `bind-dynamic` | Lab VLANs can still reach the house LAN (Phase 5c) |
+| Reboot-safe VLANs, IP forwarding, 1 firewalld zone per VLAN, NAT, switch on static IP | dnsmasq failed at boot (start order) -> `bind-dynamic` | Lab VLANs could reach the house LAN -> blocked in Phase 5c, see [05](05-switch-vlans-log-2026-12-02.md) |
 
 All commands run on **RHEL** (`rhel-lab`) unless marked otherwise.
 
@@ -115,7 +115,7 @@ SSH never dropped.
 
 ## 7. Open points
 
-### Security finding 1 (open)
+### Security finding 1 (rule added 2 Dec, client test still open: see [05](05-switch-vlans-log-2026-12-02.md))
 
 - **Finding:** the lab VLANs may reach the house LAN (192.168.1.0/24), not only the internet. My goal from 30 Nov ("internet yes, house network never") is not met yet.
 - **Cause:** `vlans-out` allows all traffic to zone `public`, and the house LAN sits behind `public`.
