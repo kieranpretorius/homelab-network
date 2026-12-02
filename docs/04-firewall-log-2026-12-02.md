@@ -2,6 +2,12 @@
 
 Goal for today (Phase 5b): prove the setup survives a reboot, turn on IP forwarding, put each lab VLAN in its own firewalld zone, and give the switch a fixed IP. Result: done. One bug found in the reboot test and fixed.
 
+## Result
+
+| Done | Found and fixed | Still open |
+|---|---|---|
+| Reboot-safe VLANs, IP forwarding, 1 firewalld zone per VLAN, NAT, switch on static IP | dnsmasq failed at boot (start order) -> `bind-dynamic` | Lab VLANs can still reach the house LAN (Phase 5c) |
+
 All commands run on **RHEL** (`rhel-lab`) unless marked otherwise.
 
 ## 1. Backup first (11:40)
@@ -30,6 +36,7 @@ All commands run on **RHEL** (`rhel-lab`) unless marked otherwise.
   sudo sed -i 's/^bind-interfaces$/bind-dynamic/' /etc/dnsmasq.conf /etc/dnsmasq.d/*.conf
   sudo dnsmasq --test
   ```
+- **In plain words:** with `bind-interfaces`, dnsmasq looks for its 3 VLAN doors once, when it starts. At boot the doors were not built yet, so it gave up. With `bind-dynamic` it keeps watching, and opens each door as soon as it appears.
 - **Check:** second reboot (13:24): all 4 interfaces up, dnsmasq `active`, controller `Up`.
 
 ## 3. IP forwarding (13:25)
@@ -84,11 +91,18 @@ public masquerade: yes
 
 SSH never dropped.
 
+![firewalld zones and NetworkManager connections](img/2026-12-02/01-zones-and-connections.png)
+
 ## 5. Switch on a fixed IP (14:15)
 
 - `ip route | grep default` -> gateway `192.168.1.1`.
 - UniFi: Devices -> USW-Lite-8-PoE -> Settings -> IP Settings -> **Static**: 192.168.1.166 / 255.255.255.0, gateway and DNS 192.168.1.1.
 - Switch stayed **Online**, **Up to date**.
+
+![Switch online at 192.168.1.166](img/2026-12-02/02-switch-online.png)
+
+![Switch IP settings: static](img/2026-12-02/03-switch-static-ip.png)
+
 - Risk: the house router can still hand 192.168.1.166 to another device. Reserve it there when I have access.
 
 ## 6. Lessons
@@ -101,8 +115,17 @@ SSH never dropped.
 
 ## 7. Open points
 
-1. **Lab VLANs can still reach the house network (192.168.1.0/24).** `vlans-out` allows everything towards `public`, and the house LAN is behind `public`. My goal from 30 Nov ("internet yes, house network never") is not met yet. Next fix: a reject rule for 192.168.1.0/24 in `vlans-out`, then test it.
-2. **Nothing is tested from a client yet.** `rhel-lab` is still on FRITZ!Box LAN 3, not on switch port 2, so no device can reach a VLAN. Phase 6: trunk to RHEL on port 2, access ports per VLAN, then test DHCP, internet and isolation from a real client.
+### Security finding 1 (open)
+
+- **Finding:** the lab VLANs may reach the house LAN (192.168.1.0/24), not only the internet. My goal from 30 Nov ("internet yes, house network never") is not met yet.
+- **Cause:** `vlans-out` allows all traffic to zone `public`, and the house LAN sits behind `public`.
+- **Impact today:** none. No device is on a lab VLAN yet.
+- **Fix (Phase 5c):** reject 192.168.1.0/24 in `vlans-out`, keep internet, then test from a VLAN client.
+- **Rule:** fix before Phase 6 puts devices on the VLANs.
+
+### Other open points
+
+1. **Nothing is tested from a client yet.** `rhel-lab` is still on FRITZ!Box LAN 3, not on switch port 2, so no device can reach a VLAN. Phase 6: trunk to RHEL on port 2, access ports per VLAN, then test DHCP, internet and isolation from a real client.
 
 ## 8. Next
 
