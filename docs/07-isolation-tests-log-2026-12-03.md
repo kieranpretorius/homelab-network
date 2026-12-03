@@ -34,9 +34,9 @@ Windows shows "0% loss", but read who answers. The replies come from **10.10.30.
 
 ## Lessons
 
-**Lesson 12: read who answers, not only the loss number.** A reply can come from the firewall that blocks you.
+**Lesson 13: read who answers, not only the loss number.** A reply can come from the firewall that blocks you.
 
-**Lesson 13: turn Wi-Fi off before a cable test.** Otherwise the laptop can take the Wi-Fi route and every test looks fine.
+Wi-Fi was off for every test, because of lesson 12 in [06](06-trunk-cutover-log-2026-12-02.md).
 
 ## Next (task 5/5)
 
