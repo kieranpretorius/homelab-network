@@ -1,4 +1,4 @@
-# Lab log, Wed 2 Dec 2026: Phase 5b, firewall zones + reboot test
+# Home lab 1 · Day 3 (2 Dec), part 1: firewall zones + reboot test
 
 Goal for today (Phase 5b): prove the setup survives a reboot, turn on IP forwarding, put each lab VLAN in its own firewalld zone, and give the switch a fixed IP. Result: done. One bug found in the reboot test and fixed.
 

@@ -1,4 +1,4 @@
-# Home lab 1: separate network zones (VLANs) with one Linux router
+# Home lab 1: my lab gets internet, never my house network
 
 **3 lab zones on 1 RHEL router. Every zone reaches the internet. No zone reaches the house network or my work computer.**
 
@@ -77,15 +77,17 @@ Laptop Wi-Fi off for every test. Details: [log 07](docs/07-isolation-tests-log-2
 
 ## Logs (newest last)
 
-| # | Date | What happened |
+| Log | Day | What happened |
 |---|---|---|
 | [01](docs/01-topology.md) | — | First idea of the network |
-| [02](docs/02-rebuild-log-2026-11-29.md) | 29 Nov | Boot broke, clean RHEL reinstall |
-| [03](docs/03-unifi-controller-log-2026-11-30.md) | 30 Nov | Switch controller running, switch adopted |
-| [04](docs/04-firewall-log-2026-12-02.md) | 2 Dec | Firewall zones, reboot test |
-| [05](docs/05-switch-vlans-log-2026-12-02.md) | 2 Dec | House network blocked, zones set up on the switch |
-| [06](docs/06-trunk-cutover-log-2026-12-02.md) | 2 Dec (evening) | Router moved to the switch, first device in TEST |
-| [07](docs/07-isolation-tests-log-2026-12-03.md) | 3 Dec | Isolation tests: 5 of 6 pass |
+| [02](docs/02-rebuild-log-2026-11-29.md) | Day 1 (29 Nov) | The RHEL box would not boot, so I rebuilt it |
+| [03](docs/03-unifi-controller-log-2026-11-30.md) | Day 2 (30 Nov) | My UniFi switch wouldn't adopt (fix inside) |
+| [04](docs/04-firewall-log-2026-12-02.md) | Day 3 (2 Dec), part 1 | Firewall zones + reboot test |
+| [05](docs/05-switch-vlans-log-2026-12-02.md) | Day 3, part 2 | House network blocked, zones set up on the switch |
+| [06](docs/06-trunk-cutover-log-2026-12-02.md) | Day 3, part 3 | Router moved to the switch, first device in TEST |
+| [07](docs/07-isolation-tests-log-2026-12-03.md) | Day 4 (3 Dec) | My lab can't reach my house network: 5 of 6 tests pass |
+
+Titles match the YouTube Shorts and LinkedIn posts: **Home lab 1 · Day N: result**.
 
 All problems in one table: [problem log](docs/problem-log.md).
 

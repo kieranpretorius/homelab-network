@@ -1,4 +1,4 @@
-# Lab log, Thu 3 Dec 2026: isolation tests (Lab 1, task 4/5)
+# Home lab 1 · Day 4 (3 Dec): my lab can't reach my house network
 
 **In plain words:** I split my home network into separate parts (VLANs). Today I checked that the walls work. A device in the TEST part can use the internet, but it cannot reach the house network. The work computer still works as before.
 

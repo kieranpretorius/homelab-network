@@ -1,4 +1,4 @@
-# Lab log, Wed 2 Dec 2026: Phase 5c + Phase 6a/b, house LAN blocked, VLANs and ports on the switch
+# Home lab 1 · Day 3 (2 Dec), part 2: house network blocked, zones set up on the switch
 
 Goal: close security finding 1 from [04](04-firewall-log-2026-12-02.md), then create the 3 VLANs in the UniFi controller and set up the trunk and access ports. Result: done. Nothing is plugged into the VLAN ports yet, so no client test today.
 

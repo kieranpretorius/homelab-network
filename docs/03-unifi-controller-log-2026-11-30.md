@@ -1,4 +1,4 @@
-# Lab log, Mon 30 Nov 2026: UniFi controller on RHEL + switch adopted
+# Home lab 1 · Day 2 (30 Nov): my UniFi switch wouldn't adopt (fix inside)
 
 Goal for today (Phase 3b): run the UniFi Network controller on `rhel-lab` in a container and adopt the UniFi Switch Lite 8 PoE. Result: done. The switch is **Online** and **Up to date**. Here is every step, and every problem I hit on the way.
 

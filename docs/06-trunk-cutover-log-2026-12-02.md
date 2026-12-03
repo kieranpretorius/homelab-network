@@ -1,4 +1,4 @@
-# Lab log, Wed 2 Dec 2026 (evening): router moved to the switch, first device in TEST (Lab 1, task 3/5)
+# Home lab 1 · Day 3 (2 Dec), part 3: router moved to the switch, first device in TEST
 
 **In plain words:** I moved the router (the RHEL box) from the home router to the new switch. Nothing broke. Then I plugged my laptop into the TEST port, and the router gave it a TEST address automatically.
 
