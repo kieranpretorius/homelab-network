@@ -69,7 +69,7 @@ Laptop Wi-Fi off for every test. Details: [log 07](docs/07-isolation-tests-log-2
 | Mainboard | MSI H77MA-G43 (MS-7756), BIOS V1.10 | Old (2012), but stable |
 | CPU | Intel Core i7-3770, 4 cores / 8 threads, up to 3.9 GHz, VT-x | Enough for routing, containers and small VMs |
 | RAM | 24 GB DDR3-1333 (3 x 8 GB, 1 slot free) | Plenty for the next labs |
-| Disk | Hitachi 1 TB hard disk (spinning, not SSD) | Slow to start programs. Health check 3 Dec: **PASSED** (`sudo smartctl -H /dev/sda`). Check it once a month, because the other old disk failed on 29 Nov |
+| Disk | Hitachi 1 TB hard disk (spinning, not SSD) | Slow to start programs. Health check 3 Dec: **PASSED**, 0 bad sectors, 53,759 hours on (about 6 years of running). Healthy but very old: check it once a month (`sudo smartctl -H /dev/sda`) and keep all configs in this repo |
 | Network | 1 port, Realtek RTL8111 (1 Gbps) | Only 1 port, so all zones share it as a trunk ("router on a stick") |
 | OS | RHEL 9.9, kernel 5.14 | Updated from 9.8 |
 
