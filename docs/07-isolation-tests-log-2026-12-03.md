@@ -2,6 +2,8 @@
 
 **In plain words:** I split my home network into separate parts (VLANs). Today I checked that the walls work. A device in the TEST part can use the internet, but it cannot reach the house network. The work computer still works as before.
 
+**Video:** [Home lab 1 · Day 4: my lab can't reach my house network](https://www.youtube.com/watch?v=lVrI1DsqpL4)
+
 ## Result
 
 | Passed | Not tested yet |
