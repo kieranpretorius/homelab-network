@@ -62,9 +62,18 @@ Laptop Wi-Fi off for every test. Details: [log 07](docs/07-isolation-tests-log-2
 
 ## Hardware
 
-- Old desktop PC with one network port, RHEL 9.8
-- Ubiquiti UniFi Switch Lite 8 PoE
-- FRITZ!Box 7430 (home router in the flat)
+**Router PC (`rhel-lab`)**, checked with `hostnamectl`, `lscpu`, `free`, `lsblk`, `lspci`, `dmidecode`:
+
+| Part | What it is | What it means for the lab |
+|---|---|---|
+| Mainboard | MSI H77MA-G43 (MS-7756), BIOS V1.10 | Old (2012), but stable |
+| CPU | Intel Core i7-3770, 4 cores / 8 threads, up to 3.9 GHz, VT-x | Enough for routing, containers and small VMs |
+| RAM | 24 GB DDR3-1333 (3 x 8 GB, 1 slot free) | Plenty for the next labs |
+| Disk | Hitachi 1 TB hard disk (spinning, not SSD) | Slow to start programs. Check its health from time to time |
+| Network | 1 port, Realtek RTL8111 (1 Gbps) | Only 1 port, so all zones share it as a trunk ("router on a stick") |
+| OS | RHEL 9.9, kernel 5.14 | Updated from 9.8 |
+
+**Network:** Ubiquiti UniFi Switch Lite 8 PoE, FRITZ!Box 7430 (home router in the flat).
 
 ## Logs (newest last)
 
