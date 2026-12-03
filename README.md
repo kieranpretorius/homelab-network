@@ -44,3 +44,5 @@ RHEL is on switch port 2 (trunk: carries all zones). The work thin client stays 
 ## Safety
 
 No passwords, hardware (MAC) addresses, public IPs or work data are published here.
+
+**3 Dec 2026, privacy fix:** three switch screenshots from 2 Dec (02, 04, 05) showed MAC addresses. I blacked them out and rewrote the repo history, so the old versions are gone too. Commit IDs from before 3 Dec changed. Lesson: check every screenshot for MAC addresses before I commit.
