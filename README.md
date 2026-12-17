@@ -101,3 +101,4 @@ All problems in one table: [problem log](docs/problem-log.md).
 No passwords, hardware (MAC) addresses, public IPs or work data are published here.
 
 **3 Dec 2026, privacy fix:** three switch screenshots from 2 Dec (02, 04, 05) showed MAC addresses. I blacked them out and rewrote the repo history, so the old versions are gone too. Commit IDs from before 3 Dec changed. Lesson: check every screenshot for MAC addresses before I commit.
+- 17 Dec 2026 · Lab 2 · Day 1: node_exporter running on rhel-lab (127.0.0.1:9100, systemd service)
