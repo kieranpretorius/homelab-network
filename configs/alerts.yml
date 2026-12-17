@@ -16,7 +16,7 @@ groups:
         annotations:
           summary: "Root disk on rhel-lab is over 80% full"
       - alert: PossiblePortScan
-        expr: (rate(node_netstat_Icmp_OutMsgs[1m]) + rate(node_netstat_Tcp_OutRsts[1m])) > 5
+        expr: (rate(node_netstat_Icmp_OutDestUnreachs[1m]) + rate(node_netstat_Icmp_OutRateLimitHost[1m]) + rate(node_netstat_Tcp_OutRsts[1m])) > 2
         for: 0m
         labels:
           severity: warning
