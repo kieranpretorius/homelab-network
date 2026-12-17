@@ -100,7 +100,7 @@ All problems in one table: [problem log](docs/problem-log.md).
 
 **Goal:** see the health of rhel-lab (CPU, RAM, disk, network) on one screen, and get an alert when something breaks or someone scans it.
 
-**Status (17 Dec 2026): Day 1 done.** 2 tests pass. The scan from the network and the full-disk alert are not tested yet.
+**Status (17 Dec 2026): Day 1 done.** 3 tests pass. The full-disk alert is not tested yet.
 
 - 17 Dec 2026 · Lab 2 · Day 1: node_exporter running on rhel-lab (127.0.0.1:9100, systemd service)
 
@@ -108,7 +108,7 @@ All problems in one table: [problem log](docs/problem-log.md).
 
 | Part | What it does | How it runs |
 |---|---|---|
-| node_exporter | Reads CPU, RAM, disk and network numbers from Linux | systemd service on 127.0.0.1:9100 |
+| node_exporter | Reads CPU, RAM, disk and network numbers from Linux | systemd service on 127.0.0.1:9100, plus 2 extra ICMP counters from [`configs/node_exporter/netstat-fields.conf`](configs/node_exporter/netstat-fields.conf) (copy to `/etc/systemd/system/node_exporter.service.d/`) |
 | Prometheus | Collects those numbers every 15 s, stores them, and checks the alert rules | rootless Podman container (Quadlet) on 127.0.0.1:9090 |
 | Grafana | Draws the numbers as graphs | rootless Podman container (Quadlet) on 127.0.0.1:3000 |
 | Grafana dashboard | "Node Exporter Full" (grafana.com ID 1860) | Loaded from files in [`configs/grafana/`](configs/grafana/), not clicked together by hand |
@@ -129,11 +129,11 @@ Then Grafana is at `http://localhost:3000` and Prometheus at `http://localhost:9
 | Test | How | Result |
 |---|---|---|
 | node_exporter down | `sudo systemctl stop node_exporter`; alert went Pending, then Firing after about 75 s; after start it returned to inactive | PASS: NodeExporterDown fires and clears |
-| Port scan, local | From rhel-lab itself: connect to 127.0.0.1 ports 1-5000 for 90 s (8,500 tries) | PASS: PossiblePortScan fires after 16 s at 94 rejects per second (normal: 0.09/s). Clears about 1 min after the scan stops |
-| Port scan from the network | From my laptop: scan 192.168.1.27 ports 1-1024 | NOT TESTED YET |
+| Port scan, local | From rhel-lab itself: connect to 127.0.0.1 ports 1-5000 for 90 s (8,500 tries) | PASS: PossiblePortScan fires after 16 s at 94 rejects per second (normal: 0.09/s). Clears about 1 min after the scan stops (tested with the old rule) |
+| Port scan from the network | From my laptop: scan 192.168.1.27 ports 1-1024 (17:50-17:54) | PASS: PossiblePortScan fires at 17:50:45 and stays firing until 17:54:40, the whole time the scan reaches rhel-lab. Peak 5.0 per second, threshold 2 (normal: about 0.1/s) |
 | DiskAlmostFull | Rule loaded | NOT TESTED (disk is at 5%) |
 
-The local test proves the alert logic works. It does not prove that the alert sees a real scan from another device. That is the next test.
+The local test proves the alert logic works. The network test proves the alert also sees a real scan from another device.
 
 ### Problems and fixes
 
@@ -142,6 +142,8 @@ The local test proves the alert logic works. It does not prove that the alert se
 | `git push` was rejected | My clone on rhel-lab was old: it had the repo history from before the 3 Dec privacy fix (history rewritten) | Reset the clone to `origin/main`. No force-push |
 | `curl 127.0.0.1:9100/metrics` failed the first time | I ran curl before the service had started | Start the service, check `systemctl status`, then curl |
 | Grafana page did not load at first | Grafana needs about 30 s on its first start | Wait about 30 s, then reload |
+| The first scan from my laptop did not fire the port-scan alert | The kernel sends at most about 1 "port blocked" (ICMP) reply per second to one host. The old rule counted only the replies sent, so a real scan stayed far under 5 per second (it peaked at 0.49/s in my first network scan) | Also count the replies the kernel held back: `Icmp_OutDestUnreachs` + `Icmp_OutRateLimitHost` + `Tcp_OutRsts`. With threshold 5 the second scan fired only briefly at 5.1/s, so the threshold is now 2 |
+| My edit to `alerts.yml` did not reach Prometheus | `sed -i` writes a new file. The container had only that one file mounted, so it kept the old one | Restart the container after editing a single mounted file |
 
 ### What I learned
 
