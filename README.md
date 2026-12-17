@@ -96,9 +96,66 @@ All problems in one table: [problem log](docs/problem-log.md).
 - Test 3 with a second device on port 6.
 - Lab 2: monitoring (one ping check first).
 
+## Lab 2: Monitoring
+
+**Goal:** see the health of rhel-lab (CPU, RAM, disk, network) on one screen, and get an alert when something breaks or someone scans it.
+
+**Status (17 Dec 2026): Day 1 done.** 2 tests pass. The scan from the network and the full-disk alert are not tested yet.
+
+- 17 Dec 2026 · Lab 2 · Day 1: node_exporter running on rhel-lab (127.0.0.1:9100, systemd service)
+
+### Setup
+
+| Part | What it does | How it runs |
+|---|---|---|
+| node_exporter | Reads CPU, RAM, disk and network numbers from Linux | systemd service on 127.0.0.1:9100 |
+| Prometheus | Collects those numbers every 15 s, stores them, and checks the alert rules | rootless Podman container (Quadlet) on 127.0.0.1:9090 |
+| Grafana | Draws the numbers as graphs | rootless Podman container (Quadlet) on 127.0.0.1:3000 |
+| Grafana dashboard | "Node Exporter Full" (grafana.com ID 1860) | Loaded from files in [`configs/grafana/`](configs/grafana/), not clicked together by hand |
+| Alert rules | NodeExporterDown, DiskAlmostFull, PossiblePortScan | [`configs/alerts.yml`](configs/alerts.yml) |
+
+**Dashboard from files:** Grafana reads the dashboard and the data source from files when it starts (this is called "provisioning"). The Prometheus data source has a fixed ID (uid `prometheus`), and the dashboard picks it through its data source setting. So after a rebuild, copying [`configs/grafana/`](configs/grafana/) back should bring the dashboard back without any clicks. I have not tested a full rebuild yet.
+
+**Why 127.0.0.1 only:** all three programs listen only on the box itself. Nothing is open to the house network or the lab zones, and I did not open any firewall port. To see the web pages, I open an SSH tunnel from my laptop:
+
+```
+ssh -L 3000:127.0.0.1:3000 -L 9090:127.0.0.1:9090 <user>@192.168.1.27
+```
+
+Then Grafana is at `http://localhost:3000` and Prometheus at `http://localhost:9090` on the laptop. The traffic goes through SSH, which is already allowed and encrypted.
+
+### Tests (17 Dec 2026)
+
+| Test | How | Result |
+|---|---|---|
+| node_exporter down | `sudo systemctl stop node_exporter`; alert went Pending, then Firing after about 75 s; after start it returned to inactive | PASS: NodeExporterDown fires and clears |
+| Port scan, local | From rhel-lab itself: connect to 127.0.0.1 ports 1-5000 for 90 s (8,500 tries) | PASS: PossiblePortScan fires after 16 s at 94 rejects per second (normal: 0.09/s). Clears about 1 min after the scan stops |
+| Port scan from the network | From my laptop: scan 192.168.1.27 ports 1-1024 | NOT TESTED YET |
+| DiskAlmostFull | Rule loaded | NOT TESTED (disk is at 5%) |
+
+The local test proves the alert logic works. It does not prove that the alert sees a real scan from another device. That is the next test.
+
+### Problems and fixes
+
+| Problem | Cause | Fix |
+|---|---|---|
+| `git push` was rejected | My clone on rhel-lab was old: it had the repo history from before the 3 Dec privacy fix (history rewritten) | Reset the clone to `origin/main`. No force-push |
+| `curl 127.0.0.1:9100/metrics` failed the first time | I ran curl before the service had started | Start the service, check `systemctl status`, then curl |
+| Grafana page did not load at first | Grafana needs about 30 s on its first start | Wait about 30 s, then reload |
+
+### What I learned
+
+- An alert needs two tests: one to prove the rule works, and one to prove it sees a real event from the network.
+- Binding to 127.0.0.1 plus an SSH tunnel gives me the web pages without opening a port.
+- If a push is rejected, stop and look at why. Do not force-push.
+
+### Next
+
+- Run the port scan from my laptop (third test).
+- Lab 3: OPNsense firewall.
+
 ## Safety
 
 No passwords, hardware (MAC) addresses, public IPs or work data are published here.
 
 **3 Dec 2026, privacy fix:** three switch screenshots from 2 Dec (02, 04, 05) showed MAC addresses. I blacked them out and rewrote the repo history, so the old versions are gone too. Commit IDs from before 3 Dec changed. Lesson: check every screenshot for MAC addresses before I commit.
-- 17 Dec 2026 · Lab 2 · Day 1: node_exporter running on rhel-lab (127.0.0.1:9100, systemd service)
