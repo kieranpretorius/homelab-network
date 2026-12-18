@@ -100,7 +100,7 @@ All problems in one table: [problem log](docs/problem-log.md).
 
 **Goal:** see the health of rhel-lab (CPU, RAM, disk, network) on one screen, and get an alert when something breaks or someone scans it.
 
-**Status (17 Dec 2026): Day 1 done.** 3 tests pass. The full-disk alert is not tested yet.
+**Status (18 Dec 2026): Lab 2 done.** All 4 alert tests pass.
 
 - 17 Dec 2026 · Lab 2 · Day 1: node_exporter running on rhel-lab (127.0.0.1:9100, systemd service)
 
@@ -131,7 +131,7 @@ Then Grafana is at `http://localhost:3000` and Prometheus at `http://localhost:9
 | node_exporter down | `sudo systemctl stop node_exporter`; alert went Pending, then Firing after about 75 s; after start it returned to inactive | PASS: NodeExporterDown fires and clears |
 | Port scan, local | From rhel-lab itself: connect to 127.0.0.1 ports 1-5000 for 90 s (8,500 tries) | PASS: PossiblePortScan fires after 16 s at 94 rejects per second (normal: 0.09/s). Clears about 1 min after the scan stops (tested with the old rule) |
 | Port scan from the network | From my laptop: scan 192.168.1.27 ports 1-1024 (17:50-17:54) | PASS: PossiblePortScan fires at 17:50:45 and stays firing until 17:54:40, the whole time the scan reaches rhel-lab. Peak 5.0 per second, threshold 2 (normal: about 0.1/s) |
-| DiskAlmostFull | Rule loaded | NOT TESTED (disk is at 5%) |
+| DiskAlmostFull (18 Dec) | Unit test with fake data in [`configs/alerts-test.yml`](configs/alerts-test.yml), run with `promtool test rules`. Disk 85% full: no alert at 3 min, alert at 6 min. Disk 50% full: no alert | PASS. I also changed the test to expect the alert at 4 min, and it failed as it should |
 
 The local test proves the alert logic works. The network test proves the alert also sees a real scan from another device.
 
@@ -150,10 +150,10 @@ The local test proves the alert logic works. The network test proves the alert a
 - An alert needs two tests: one to prove the rule works, and one to prove it sees a real event from the network.
 - Binding to 127.0.0.1 plus an SSH tunnel gives me the web pages without opening a port.
 - If a push is rejected, stop and look at why. Do not force-push.
+- I do not need to fill a 70 GB disk to test a disk alert. `promtool` feeds the rule fake numbers. A good test must also fail when the expectation is wrong.
 
 ### Next
 
-- Run the port scan from my laptop (third test).
 - Lab 3: OPNsense firewall.
 
 ## Safety

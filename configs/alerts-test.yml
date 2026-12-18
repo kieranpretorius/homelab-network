@@ -1,0 +1,44 @@
+# Unit test for the alert rules (Lab 2).
+# Fake data, no real disk is filled. Run from the configs/ folder:
+#   podman run --rm --entrypoint promtool -v "$PWD:/t:ro,Z" -w /t \
+#     docker.io/prom/prometheus:v3.1.0 test rules alerts-test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  # Test 1: root disk is 85% full for 10 minutes -> alert must fire.
+  - interval: 1m
+    input_series:
+      - series: 'node_filesystem_size_bytes{mountpoint="/", instance="rhel-lab"}'
+        values: '100x10'
+      - series: 'node_filesystem_avail_bytes{mountpoint="/", instance="rhel-lab"}'
+        values: '15x10'
+    alert_rule_test:
+      # After 3 minutes: too early (rule waits 5 minutes), no alert yet.
+      - eval_time: 3m
+        alertname: DiskAlmostFull
+        exp_alerts: []
+      # After 6 minutes: alert fires.
+      - eval_time: 6m
+        alertname: DiskAlmostFull
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              mountpoint: /
+              instance: rhel-lab
+            exp_annotations:
+              summary: "Root disk on rhel-lab is over 80% full"
+
+  # Test 2: root disk is 50% full -> no alert.
+  - interval: 1m
+    input_series:
+      - series: 'node_filesystem_size_bytes{mountpoint="/", instance="rhel-lab"}'
+        values: '100x10'
+      - series: 'node_filesystem_avail_bytes{mountpoint="/", instance="rhel-lab"}'
+        values: '50x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DiskAlmostFull
+        exp_alerts: []
