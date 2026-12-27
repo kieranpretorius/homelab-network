@@ -1,0 +1,16 @@
+[Unit]
+Description=Daily backup of rhel-lab to the SSD
+# Needs the SSD, and the user session that runs UniFi, Prometheus and Grafana.
+RequiresMountsFor=/backup
+Wants=user@1000.service
+After=user@1000.service
+
+[Service]
+Type=oneshot
+# After a boot, wait until the box has been up for 10 minutes, so the
+# containers have finished starting before the backup stops them.
+ExecStartPre=/bin/bash -c 'up=$$(cut -d. -f1 /proc/uptime); [ "$$up" -ge 600 ] || sleep $$((600 - up))'
+ExecStart=/usr/local/sbin/rhel-lab-backup
+# Give way to other programs.
+Nice=10
+IOSchedulingClass=idle

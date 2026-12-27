@@ -70,7 +70,8 @@ fi
 copy /home/ home
 start_services
 
-copy / root --exclude='/tmp/*' --exclude='/var/tmp/*' --exclude='/var/cache/dnf/*'
+# Skip the SSD's own folder. It has no SELinux label, and rsync fails on that.
+copy / root --exclude="$DEST" --exclude='/tmp/*' --exclude='/var/tmp/*' --exclude='/var/cache/dnf/*'
 copy /boot/ boot
 
 # Only a complete backup gets a date as its name.
