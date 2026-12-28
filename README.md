@@ -70,6 +70,7 @@ Laptop Wi-Fi off for every test. Details: [log 07](docs/07-isolation-tests-log-2
 | CPU | Intel Core i7-3770, 4 cores / 8 threads, up to 3.9 GHz, VT-x | Enough for routing, containers and small VMs |
 | RAM | 24 GB DDR3-1333 (3 x 8 GB, 1 slot free) | Plenty for the next labs |
 | Disk | Hitachi 1 TB hard disk (spinning, not SSD) | Slow to start programs. Health check 3 Dec: **PASSED**, 0 bad sectors, 53,759 hours on (about 6 years of running). Healthy but very old: check it once a month (`sudo smartctl -H /dev/sda`) and keep all configs in this repo |
+| Backup disk | SSD, added 22 Dec, mounted on `/backup` | Holds the backups of the whole server, because the main disk is old ([Backup](#backup)) |
 | Network | 1 port, Realtek RTL8111 (1 Gbps) | Only 1 port, so all zones share it as a trunk ("router on a stick") |
 | OS | RHEL 9.9, kernel 5.14 | Updated from 9.8 |
 
@@ -86,6 +87,8 @@ Laptop Wi-Fi off for every test. Details: [log 07](docs/07-isolation-tests-log-2
 | [05](docs/05-switch-vlans-log-2026-12-02.md) | Day 3, part 2 | House network blocked, zones set up on the switch |
 | [06](docs/06-trunk-cutover-log-2026-12-02.md) | Day 3, part 3 | Router moved to the switch, first device in TEST |
 | [07](docs/07-isolation-tests-log-2026-12-03.md) | Day 4 (3 Dec) | My lab can't reach my house network: 5 of 6 tests pass |
+| [08](docs/08-backup-log-2026-12-22.md) | Backup · Day 1 (22 Dec) | A new SSD, and the old thermal paste comes off |
+| [09](docs/09-backup-log-2026-12-27.md) | Backup · Day 2 (27 Dec) | The first full backup of my server works |
 
 Titles match the YouTube Shorts and LinkedIn posts: **Home lab 1 · Day N: result**.
 
@@ -94,7 +97,7 @@ All problems in one table: [problem log](docs/problem-log.md).
 ## Next
 
 - Test 3 with a second device on port 6.
-- Lab 2: monitoring (one ping check first).
+- Lab 2: monitoring. Done on 18 Dec, see [below](#lab-2-monitoring).
 
 ## Lab 2: Monitoring
 
@@ -155,6 +158,20 @@ The local test proves the alert logic works. The network test proves the alert a
 ### Next
 
 - Lab 3: OPNsense firewall.
+
+## Backup
+
+**Goal:** if the old main disk fails, I don't lose the server.
+
+**Status (27 Dec 2026): the first full backup works.** Restoring from it is not tested yet.
+
+| Date | What happened | Log |
+|---|---|---|
+| 29 Nov | The WD disk failed, and the server would not boot. Rebuilt on the Hitachi disk | [02](docs/02-rebuild-log-2026-11-29.md) |
+| 22 Dec | Backup · Day 1: a new SSD, only for backups | [08](docs/08-backup-log-2026-12-22.md) |
+| 27 Dec | Backup · Day 2: the first full backup works, by hand and as a system service | [09](docs/09-backup-log-2026-12-27.md) |
+
+Files: [`backup/`](backup/)
 
 ## Safety
 
