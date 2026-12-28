@@ -87,7 +87,7 @@ Laptop Wi-Fi off for every test. Details: [log 07](docs/07-isolation-tests-log-2
 | [05](docs/05-switch-vlans-log-2026-12-02.md) | Day 3, part 2 | House network blocked, zones set up on the switch |
 | [06](docs/06-trunk-cutover-log-2026-12-02.md) | Day 3, part 3 | Router moved to the switch, first device in TEST |
 | [07](docs/07-isolation-tests-log-2026-12-03.md) | Day 4 (3 Dec) | My lab can't reach my house network: 5 of 6 tests pass |
-| [08](docs/08-backup-log-2026-12-22.md) | Backup · Day 1 (22 Dec) | A new SSD, and the old thermal paste comes off |
+| [08](docs/08-backup-log-2026-12-22.md) | Backup · Day 1 (22 Dec) | My hard drive died, so I got an SSD ([video](https://youtube.com/shorts/nvoZPeSNm1Q)) |
 | [09](docs/09-backup-log-2026-12-27.md) | Backup · Day 2 (27 Dec) | The first full backup of my server works |
 
 Titles match the YouTube Shorts and LinkedIn posts: **Home lab 1 · Day N: result**.
@@ -168,7 +168,7 @@ The local test proves the alert logic works. The network test proves the alert a
 | Date | What happened | Log |
 |---|---|---|
 | 29 Nov | The WD disk failed, and the server would not boot. Rebuilt on the Hitachi disk | [02](docs/02-rebuild-log-2026-11-29.md) |
-| 22 Dec | Backup · Day 1: a new SSD, only for backups | [08](docs/08-backup-log-2026-12-22.md) |
+| 22 Dec | Backup · Day 1: my hard drive died, so I got an SSD | [08](docs/08-backup-log-2026-12-22.md) |
 | 27 Dec | Backup · Day 2: the first full backup works, by hand and as a system service | [09](docs/09-backup-log-2026-12-27.md) |
 
 Files: [`backup/`](backup/)
